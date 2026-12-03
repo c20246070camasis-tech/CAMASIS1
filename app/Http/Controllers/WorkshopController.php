@@ -14,13 +14,21 @@ class WorkshopController extends Controller
 {
     public function index()
     {
-        $workshops = Workshop::with([
-            'instructor',
-            'venue'
-        ])->latest()->paginate(10);
+        $workshops = Workshop::with(['instructor', 'venue'])
+            ->withCount('registrations')
+            ->latest()
+            ->paginate(10);
 
         return inertia('workshops/index', [
-            'workshops' => $workshops
+            'workshops' => $workshops,
+            'instructors' => Instructor::query()
+                ->select(['id', 'instructor_name'])
+                ->orderBy('instructor_name')
+                ->get(),
+            'venues' => Venue::query()
+                ->select(['id', 'venue_room'])
+                ->orderBy('venue_room')
+                ->get(),
         ]);
     }
 

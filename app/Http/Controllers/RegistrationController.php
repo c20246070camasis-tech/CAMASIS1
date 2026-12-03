@@ -15,12 +15,16 @@ class RegistrationController extends Controller
     public function index()
     {
         $registrations = Registration::with([
-            'attendee:id,attendee_name',
+            'attendee:id,attendee_name,attendee_email,attendee_phone',
             'workshop:workshop_code,workshop_title',
         ])->latest()->paginate(10);
 
         return inertia('registrations/index', [
-            'registrations' => $registrations
+            'registrations' => $registrations,
+            'workshops' => Workshop::query()
+                ->select(['workshop_code', 'workshop_title'])
+                ->orderBy('workshop_title')
+                ->get(),
         ]);
     }
 

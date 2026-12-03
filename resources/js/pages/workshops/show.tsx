@@ -1,6 +1,5 @@
 import AppLayout from '@/layouts/app-layout';
-import { Button } from '@/components/ui/button';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 type Workshop = {
     workshop_code: string;
@@ -30,32 +29,9 @@ export default function WorkshopsShow({ workshop, isAdmin }: { workshop: Worksho
                         <h1 className="text-3xl font-bold text-gray-800">{workshop.workshop_title}</h1>
                         <p className="text-gray-600">Workshop information and registration status.</p>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <Link href="/workshops" className="text-sm font-medium text-blue-600 hover:underline">
-                            Back to workshops
-                        </Link>
-                        {isAdmin && (
-                            <>
-                                <Link
-                                    href={`/workshops/${workshop.workshop_code}/edit`}
-                                    className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                                >
-                                    Edit
-                                </Link>
-                                <Button
-                                    type="button"
-                                    variant="destructive"
-                                    onClick={() => {
-                                        if (window.confirm('Delete this workshop? Its registrations will also be deleted.')) {
-                                            router.delete(`/workshops/${workshop.workshop_code}`);
-                                        }
-                                    }}
-                                >
-                                    Delete
-                                </Button>
-                            </>
-                        )}
-                    </div>
+                    <Link href="/workshops" className="text-sm font-medium text-blue-600 hover:underline">
+                        Back to workshops
+                    </Link>
                 </div>
 
                 <div className="grid gap-6 rounded-xl bg-white p-6 shadow">
@@ -97,8 +73,12 @@ export default function WorkshopsShow({ workshop, isAdmin }: { workshop: Worksho
                                 <ul className="divide-y">
                                     {registrations.map((registration) => (
                                         <li key={registration.id} className="flex justify-between py-3">
-                                            <span>REG-{registration.id} · {registration.attendee?.attendee_name ?? 'Attendee'}</span>
-                                            <span className="text-sm capitalize text-gray-500">{registration.payment_status}</span>
+                                            <span className="text-gray-900">
+                                                REG-{registration.id}
+                                                {' · '}
+                                                {registration.attendee?.attendee_name ?? 'Attendee'}
+                                            </span>
+                                            <span className="text-sm text-gray-500 capitalize">{registration.payment_status}</span>
                                         </li>
                                     ))}
                                 </ul>

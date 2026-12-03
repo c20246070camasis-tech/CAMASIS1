@@ -3,7 +3,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { ClipboardList, CreditCard, LayoutGrid, PlusCircle, Search } from 'lucide-react';
+import { BarChart3, CalendarDays, ClipboardList, CreditCard, LayoutGrid, PlusCircle, Search, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 export function AppSidebar() {
@@ -14,20 +14,40 @@ export function AppSidebar() {
             url: '/dashboard',
             icon: LayoutGrid,
         },
-        {
-            title: 'Browse Workshops',
-            url: '/workshops',
-            icon: Search,
-        },
         ...(auth.user.role === 'admin'
             ? [
                   {
-                      title: 'All Registrations',
+                      title: 'Manage Workshops',
+                      url: '/workshops',
+                      icon: CalendarDays,
+                  },
+                  {
+                      title: 'Manage Registrations',
                       url: '/registrations',
                       icon: ClipboardList,
                   },
+                  {
+                      title: 'Manage Users',
+                      url: '/admin/users',
+                      icon: Users,
+                  },
+                  {
+                      title: 'Manage Payments',
+                      url: '/payments',
+                      icon: CreditCard,
+                  },
+                  {
+                      title: 'View Reports',
+                      url: '/admin/reports',
+                      icon: BarChart3,
+                  },
               ]
             : [
+                  {
+                      title: 'Browse Workshops',
+                      url: '/workshops',
+                      icon: Search,
+                  },
                   {
                       title: 'Register Workshop',
                       url: '/registrations/create',
@@ -37,11 +57,6 @@ export function AppSidebar() {
                       title: 'My Registrations',
                       url: '/my-registrations',
                       icon: ClipboardList,
-                  },
-                  {
-                      title: 'My Payments',
-                      url: '/my-payments',
-                      icon: CreditCard,
                   },
               ]),
     ];

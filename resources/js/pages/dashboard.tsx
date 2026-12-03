@@ -77,9 +77,9 @@ export default function Dashboard({
 
     return (
         <AppLayout>
-            <Head title="Workshop Dashboard" />
+            <Head title="Admin Dashboard" />
             <div className="min-h-screen bg-[#f4f6f8] p-6">
-                <h1 className="mb-6 text-xl font-bold text-gray-900">Dashboard</h1>
+                <h1 className="mb-5 text-xl font-bold text-gray-900">Admin Dashboard</h1>
 
                 <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {cards.map(({ label, value, icon: Icon, iconClass }) => (

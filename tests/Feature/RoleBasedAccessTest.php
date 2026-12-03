@@ -34,6 +34,9 @@ class RoleBasedAccessTest extends TestCase
         $this->get("/workshops/{$workshop->workshop_code}/edit")->assertForbidden();
         $this->post('/workshops', [])->assertForbidden();
         $this->get('/registrations')->assertForbidden();
+        $this->get('/payments')->assertForbidden();
+        $this->get('/admin/users')->assertForbidden();
+        $this->get('/admin/reports')->assertForbidden();
 
         $attendee = Attendee::create([
             'attendee_name' => $user->name,
@@ -70,6 +73,22 @@ class RoleBasedAccessTest extends TestCase
 
         $this->get('/workshops/create')->assertOk();
         $this->get('/registrations')->assertOk();
+        $this->get('/admin/users')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin/users/index')
+                ->where('users.total', 0));
+        $this->get('/admin/reports')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin/reports/index')
+                ->where('summary.totalUsers', 1)
+                ->where('summary.totalAttendees', 1)
+                ->where('summary.totalWorkshops', 1)
+                ->where('summary.totalRegistrations', 1)
+                ->where('summary.paidTotal', 0)
+                ->where('summary.pendingTotal', 100)
+                ->where('summary.pendingCount', 1));
         $this->get('/dashboard')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page

@@ -23,7 +23,11 @@ class WorkshopCrudTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('workshops/index')
-                ->where('workshops.data.0.workshop_code', $workshop->workshop_code));
+                ->where('workshops.data.0.workshop_code', $workshop->workshop_code)
+                ->where('workshops.data.0.instructor_id', $workshop->instructor_id)
+                ->where('workshops.data.0.venue_id', $workshop->venue_id)
+                ->has('instructors', 1)
+                ->has('venues', 1));
 
         $this->get("/workshops/{$workshop->workshop_code}")
             ->assertOk()

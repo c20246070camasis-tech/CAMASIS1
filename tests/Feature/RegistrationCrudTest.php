@@ -44,9 +44,12 @@ class RegistrationCrudTest extends TestCase
                 ->component('registrations/index')
                 ->where('registrations.total', 1)
                 ->where('registrations.data.0.attendee.attendee_name', 'Ada Example')
+                ->where('registrations.data.0.attendee.attendee_email', 'ada@example.com')
                 ->where('registrations.data.0.payment_method', 'gcash')
                 ->where('registrations.data.0.payment_status', 'paid')
-                ->where('registrations.data.0.workshop.workshop_title', 'Example Workshop'));
+                ->where('registrations.data.0.workshop.workshop_title', 'Example Workshop')
+                ->has('workshops', 1)
+                ->where('workshops.0.workshop_code', $workshop->workshop_code));
 
         $this->get("/registrations/{$registration->id}")
             ->assertOk()

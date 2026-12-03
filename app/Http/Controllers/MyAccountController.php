@@ -25,9 +25,9 @@ class MyAccountController extends Controller
         ]);
     }
 
-    public function payments(Request $request): Response
+    public function payments(): Response
     {
-        $query = $this->registrationsFor($request->user());
+        $query = Registration::query();
 
         $summary = [
             'paidTotal' => (clone $query)->where('payment_status', 'paid')->sum('registration_fee'),
@@ -36,12 +36,13 @@ class MyAccountController extends Controller
 
         $registrations = $query
             ->with([
+                'attendee:id,attendee_name',
                 'workshop:workshop_code,workshop_title,workshop_date',
             ])
             ->latest()
             ->paginate(10);
 
-        return inertia('my-payments/index', [
+        return inertia('payments/index', [
             'summary' => $summary,
             'registrations' => $registrations,
         ]);

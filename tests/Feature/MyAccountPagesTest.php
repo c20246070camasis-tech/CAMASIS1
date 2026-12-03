@@ -52,7 +52,7 @@ class MyAccountPagesTest extends TestCase
         ]);
     }
 
-    public function test_my_registration_and_payment_pages_only_show_the_signed_in_users_records(): void
+    public function test_my_registration_page_only_shows_the_signed_in_users_records(): void
     {
         $user = User::factory()->create();
         $workshop = $this->createWorkshop();
@@ -88,15 +88,45 @@ class MyAccountPagesTest extends TestCase
                 ->component('my-registrations/index')
                 ->where('registrations.total', 1)
                 ->where('registrations.data.0.attendee.attendee_email', $user->email));
+    }
 
-        $this->get('/my-payments')
+    public function test_admin_payment_page_shows_all_users_records_and_totals(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => 'admin'])->save();
+        $workshop = $this->createWorkshop();
+        $ownAttendee = Attendee::create([
+            'attendee_name' => $admin->name,
+            'attendee_email' => $admin->email,
+        ]);
+        $otherAttendee = Attendee::create([
+            'attendee_name' => 'Another Attendee',
+            'attendee_email' => 'other@example.com',
+        ]);
+
+        Registration::create([
+            'attendee_id' => $ownAttendee->id,
+            'workshop_code' => $workshop->workshop_code,
+            'registration_fee' => 80,
+            'payment_method' => 'cash',
+            'payment_status' => 'paid',
+        ]);
+        Registration::create([
+            'attendee_id' => $otherAttendee->id,
+            'workshop_code' => $workshop->workshop_code,
+            'registration_fee' => 100,
+            'payment_method' => 'gcash',
+            'payment_status' => 'pending',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/payments')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('my-payments/index')
+                ->component('payments/index')
                 ->where('summary.paidTotal', 80)
-                ->where('summary.pendingTotal', 0)
-                ->where('registrations.total', 1)
-                ->where('registrations.data.0.payment_status', 'paid'));
+                ->where('summary.pendingTotal', 100)
+                ->where('registrations.total', 2));
     }
 
     private function createWorkshop(): Workshop

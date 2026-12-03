@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\WorkshopController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\MyAccountController;
@@ -68,10 +69,16 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/my-registrations', [MyAccountController::class, 'registrations'])
         ->name('my-registrations.index');
-    Route::get('/my-payments', [MyAccountController::class, 'payments'])
-        ->name('my-payments.index');
 
     Route::middleware('admin')->group(function () {
+        Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users.index');
+        Route::get('/admin/users/{user}', [AdminController::class, 'showUser'])->name('admin.users.show');
+        Route::get('/admin/users/{user}/edit', [AdminController::class, 'editUser'])->name('admin.users.edit');
+        Route::put('/admin/users/{user}', [AdminController::class, 'updateUser'])->name('admin.users.update');
+        Route::delete('/admin/users/{user}', [AdminController::class, 'destroyUser'])->name('admin.users.destroy');
+        Route::get('/admin/reports', [AdminController::class, 'reports'])->name('admin.reports.index');
+        Route::get('/payments', [MyAccountController::class, 'payments'])
+            ->name('payments.index');
         Route::get('/workshops/create', [WorkshopController::class, 'create'])->name('workshops.create');
         Route::post('/workshops', [WorkshopController::class, 'store'])->name('workshops.store');
         Route::get('/workshops/{workshop}/edit', [WorkshopController::class, 'edit'])->name('workshops.edit');
